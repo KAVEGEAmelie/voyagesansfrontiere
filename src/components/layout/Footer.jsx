@@ -1,4 +1,6 @@
 // components/Layout/Footer.jsx
+import Link from 'next/link'
+
 const Footer = () => {
   return (
     <footer className="bg-black/40 backdrop-blur-lg border-t border-neon-blue/20 py-12 mt-20">
@@ -22,7 +24,7 @@ const Footer = () => {
               <Link href="/carte" className="block text-gray-300 hover:text-neon-blue transition-colors">
                 Carte Interactive
               </Link>
-              <Link href="/cultures" className="block text-gray-300 hover:text-neon-blue transition-colors">
+              <Link href="/culture" className="block text-gray-300 hover:text-neon-blue transition-colors">
                 Cultures & Diversité
               </Link>
               <Link href="/playlist" className="block text-gray-300 hover:text-neon-blue transition-colors">
@@ -56,3 +58,5 @@ const Footer = () => {
     </footer>
   )
 }
+
+export default Footer

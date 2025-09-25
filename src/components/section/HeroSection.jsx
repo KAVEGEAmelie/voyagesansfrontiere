@@ -1,9 +1,10 @@
 // components/Sections/HeroSection.jsx
 import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
-import Globe3D from '../3D/Globe3D'
-import ParticleSystem from '../3D/ParticleSystem'
-import { GlowButton } from '../UI/LoadingSpinner'
+import Globe3D from '../3d/Globe3D'
+import ParticleSystem from '../3d/ParticleSystem'
+import LoadingSpinner from '../ui/LoadingSpinner'
+import GlowButton from '../ui/GlowButton'
 
 const HeroSection = ({
   title,

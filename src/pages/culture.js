@@ -169,7 +169,12 @@ export default function Cultures() {
         <title>Cultures et Diversité - Voyage Sans Frontières</title>
       </Head>
 
-      <div className="min-h-screen bg-black relative overflow-hidden">
+      <div className="min-h-screen relative overflow-hidden">
+        {/* Arrière-plan dégradé animé */}
+        <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-neon-blue/5 to-transparent animate-pulse"></div>
+          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-neon-purple/5 to-transparent animate-pulse" style={{animationDelay: '2s'}}></div>
+        </div>
         {/* Particules culturelles */}
         <div className="absolute inset-0">
           {[...Array(40)].map((_, i) => (
@@ -247,7 +252,7 @@ export default function Cultures() {
         {/* Grille de cartes culturelles */}
         <div className="px-8 pb-12">
           <motion.div 
-            className="culture-grid"
+            className="culture-timeline"
             key={activeCategory}
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -256,55 +261,36 @@ export default function Cultures() {
             {culturalData[activeCategory].map((item, index) => (
               <motion.div
                 key={item.id}
-                className="culture-card"
-                initial={{ opacity: 0, y: 50, rotateY: -30 }}
-                animate={{ opacity: 1, y: 0, rotateY: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                whileHover={{ 
-                  scale: 1.05, 
-                  rotateY: 5,
-                  rotateX: 5,
-                  z: 50
-                }}
-                onHoverStart={() => setHoveredCard(item.id)}
-                onHoverEnd={() => setHoveredCard(null)}
+                className="timeline-item"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ x: 10 }}
                 onClick={() => handleCardClick(item)}
               >
-                <div className="card-inner">
-                  <div className="card-glow"></div>
-                  
-                  <div className="card-header">
-                    <div className="card-icon">{item.icon}</div>
-                    <h3 className="card-title">{item.title}</h3>
-                  </div>
-                  
-                  <div className="card-content">
-                    <p className="card-subtitle">{item.subtitle}</p>
-                    <p className="card-description">{item.description}</p>
-                    
-                    <div className="card-meta">
-                      {item.sound && <span className="meta-badge">🎵 Audio</span>}
-                      {item.genre && <span className="meta-badge">{item.genre}</span>}
-                      {item.origin && <span className="meta-badge">📍 {item.origin}</span>}
-                      {item.location && <span className="meta-badge">📍 {item.location}</span>}
-                    </div>
-                  </div>
-                  
-                  <div className="card-border"></div>
+                <div className="timeline-connector">
+                  <div className="timeline-dot"></div>
+                  <div className="timeline-line"></div>
                 </div>
-
-                {/* Effet de parallaxe */}
-                <div 
-                  className="card-parallax"
-                  style={{
-                    transform: hoveredCard === item.id ? 
-                      'translateZ(20px) translateX(-10px) translateY(-10px)' : 
-                      'translateZ(0px)'
-                  }}
-                >
-                  <div className="parallax-layer layer-1"></div>
-                  <div className="parallax-layer layer-2"></div>
-                  <div className="parallax-layer layer-3"></div>
+                
+                <div className="timeline-content">
+                  <div className="timeline-header">
+                    <div className="timeline-icon">{item.icon}</div>
+                    <div className="timeline-info">
+                      <h3 className="timeline-title">{item.title}</h3>
+                      <span className="timeline-subtitle">{item.subtitle}</span>
+                    </div>
+                    <div className="timeline-arrow">→</div>
+                  </div>
+                  
+                  <p className="timeline-description">{item.description}</p>
+                  
+                  <div className="timeline-meta">
+                    {item.sound && <span className="timeline-tag">🎵 Audio</span>}
+                    {item.genre && <span className="timeline-tag">{item.genre}</span>}
+                    {item.origin && <span className="timeline-tag">📍 {item.origin}</span>}
+                    {item.location && <span className="timeline-tag">📍 {item.location}</span>}
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -369,148 +355,419 @@ export default function Cultures() {
         </AnimatePresence>
 
         <style jsx>{`
+          /* Timeline Layout */
+          .culture-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+          }
+
+          .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+          }
+
+          .timeline-item:hover {
+            transform: translateX(10px);
+          }
+
+          .timeline-connector {
+            position: relative;
+            margin-right: 30px;
+            flex-shrink: 0;
+          }
+
+          .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #00f5ff, #bf00ff);
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+          }
+
+          .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 16px;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(180deg, #00f5ff 0%, rgba(0, 245, 255, 0.3) 100%);
+            transform: translateX(-50%);
+          }
+
+          .timeline-item:last-child .timeline-line {
+            display: none;
+          }
+
+          .timeline-content {
+            flex: 1;
+            background: rgba(15, 15, 30, 0.9);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+          }
+
+          .timeline-content:hover {
+            border-color: rgba(0, 245, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 245, 255, 0.2);
+          }
+
+          .timeline-content::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid rgba(15, 15, 30, 0.9);
+          }
+
+          .timeline-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+          }
+
+          .timeline-icon {
+            font-size: 28px;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 10px currentColor);
+          }
+
+          .timeline-info {
+            flex: 1;
+          }
+
+          .timeline-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 22px;
+            color: #00f5ff;
+            margin: 0 0 5px 0;
+            font-weight: 600;
+          }
+
+          .timeline-subtitle {
+            color: #bf00ff;
+            font-size: 14px;
+            font-weight: 500;
+          }
+
+          .timeline-arrow {
+            font-size: 24px;
+            color: #00f5ff;
+            opacity: 0;
+            transition: all 0.3s ease;
+            transform: translateX(-10px);
+          }
+
+          .timeline-item:hover .timeline-arrow {
+            opacity: 1;
+            transform: translateX(0);
+          }
+
+          .timeline-description {
+            color: #e0e0e0;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+          }
+
+          .timeline-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+          }
+
+          .timeline-tag {
+            background: rgba(0, 245, 255, 0.1);
+            color: #00f5ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            transition: all 0.2s ease;
+          }
+
+          .timeline-tag:hover {
+            background: rgba(0, 245, 255, 0.2);
+            border-color: rgba(0, 245, 255, 0.5);
+          }
+
+          /* Responsive Timeline */
+          @media (max-width: 768px) {
+            .culture-timeline {
+              padding: 10px 0;
+              max-width: 100%;
+            }
+
+            .timeline-connector {
+              margin-right: 20px;
+            }
+
+            .timeline-content {
+              padding: 20px;
+            }
+
+            .timeline-content::before {
+              left: -8px;
+              border-right-width: 8px;
+            }
+
+            .timeline-title {
+              font-size: 18px;
+            }
+
+            .timeline-description {
+              font-size: 14px;
+            }
+
+            .timeline-icon {
+              font-size: 24px;
+              margin-right: 10px;
+            }
+          }
           .culture-particle {
             position: absolute;
-            font-size: 20px;
+            font-size: 24px;
             animation: float-culture infinite ease-in-out;
             opacity: 0.7;
             z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(circle, 
+              rgba(0, 245, 255, 0.2), 
+              rgba(191, 0, 255, 0.1), 
+              transparent);
+            border-radius: 50%;
+            padding: 8px;
+            backdrop-filter: blur(2px);
           }
 
           @keyframes float-culture {
             0%, 100% { 
-              transform: translateY(0px) rotate(0deg); 
+              transform: translateY(0px) rotate(0deg) scale(1); 
               opacity: 0.3; 
+              filter: drop-shadow(0 0 5px currentColor);
             }
             25% { 
-              transform: translateY(-20px) rotate(90deg); 
-              opacity: 0.7; 
+              transform: translateY(-30px) rotate(90deg) scale(1.1); 
+              opacity: 0.8; 
+              filter: drop-shadow(0 0 15px currentColor);
             }
             50% { 
-              transform: translateY(-40px) rotate(180deg); 
+              transform: translateY(-60px) rotate(180deg) scale(1.2); 
               opacity: 1; 
+              filter: drop-shadow(0 0 25px currentColor);
             }
             75% { 
-              transform: translateY(-20px) rotate(270deg); 
-              opacity: 0.7; 
+              transform: translateY(-30px) rotate(270deg) scale(1.1); 
+              opacity: 0.8; 
+              filter: drop-shadow(0 0 15px currentColor);
             }
           }
 
           .category-menu {
             display: flex;
-            gap: 8px;
-            background: rgba(0, 0, 0, 0.3);
-            padding: 8px;
+            gap: 12px;
+            background: linear-gradient(45deg, 
+              rgba(0, 0, 0, 0.5), 
+              rgba(0, 245, 255, 0.1), 
+              rgba(191, 0, 255, 0.1));
+            padding: 12px;
             border-radius: 50px;
-            border: 2px solid rgba(0, 245, 255, 0.3);
-            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 245, 255, 0.4);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+              0 0 30px rgba(0, 245, 255, 0.2),
+              inset 0 0 20px rgba(0, 245, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+          }
+
+          .category-menu::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, #00f5ff, transparent, #bf00ff, transparent);
+            opacity: 0.1;
+            animation: menu-glow 4s ease-in-out infinite;
+          }
+
+          @keyframes menu-glow {
+            0%, 100% { opacity: 0.1; transform: translateX(-100%); }
+            50% { opacity: 0.3; transform: translateX(100%); }
           }
 
           .category-btn {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            background: transparent;
-            border: 2px solid transparent;
-            border-radius: 25px;
-            color: #888;
+            gap: 10px;
+            padding: 14px 28px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(0, 245, 255, 0.3);
+            border-radius: 30px;
+            color: #ccc;
             font-family: 'Orbitron', monospace;
             font-size: 16px;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            z-index: 1;
+          }
+
+          .category-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, 
+              rgba(0, 245, 255, 0.1), 
+              rgba(191, 0, 255, 0.1));
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: -1;
           }
 
           .category-btn:hover {
             color: #00f5ff;
-            border-color: rgba(0, 245, 255, 0.5);
-            background: rgba(0, 245, 255, 0.1);
-            text-shadow: 0 0 10px #00f5ff;
+            border-color: rgba(0, 245, 255, 0.8);
+            text-shadow: 
+              0 0 10px #00f5ff,
+              0 0 20px #00f5ff,
+              0 0 30px #00f5ff;
+            box-shadow: 
+              0 0 20px rgba(0, 245, 255, 0.4),
+              inset 0 0 20px rgba(0, 245, 255, 0.1);
+            transform: translateY(-2px);
+          }
+
+          .category-btn:hover::before {
+            opacity: 1;
           }
 
           .category-btn.active {
             color: #00f5ff;
             border-color: #00f5ff;
-            background: rgba(0, 245, 255, 0.2);
-            text-shadow: 0 0 15px #00f5ff;
-            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+            background: linear-gradient(45deg, 
+              rgba(0, 245, 255, 0.2), 
+              rgba(191, 0, 255, 0.2));
+            text-shadow: 
+              0 0 15px #00f5ff,
+              0 0 25px #00f5ff,
+              0 0 35px #00f5ff;
+            box-shadow: 
+              0 0 30px rgba(0, 245, 255, 0.5),
+              inset 0 0 25px rgba(0, 245, 255, 0.1),
+              0 0 60px rgba(0, 245, 255, 0.2);
+            transform: translateY(-3px);
+          }
+
+          .category-btn.active::before {
+            opacity: 1;
+            background: linear-gradient(45deg, 
+              rgba(0, 245, 255, 0.2), 
+              rgba(191, 0, 255, 0.2));
           }
 
           .category-icon {
-            font-size: 20px;
+            font-size: 22px;
+            filter: drop-shadow(0 0 8px currentColor);
+            transition: all 0.3s ease;
+          }
+
+          .category-btn:hover .category-icon {
+            filter: drop-shadow(0 0 15px currentColor);
+            transform: scale(1.2) rotate(10deg);
+          }
+
+          .category-btn.active .category-icon {
+            filter: drop-shadow(0 0 20px currentColor);
+            transform: scale(1.3) rotate(15deg);
+            animation: icon-pulse 2s ease-in-out infinite;
+          }
+
+          @keyframes icon-pulse {
+            0%, 100% { transform: scale(1.3) rotate(15deg); }
+            50% { transform: scale(1.4) rotate(20deg); }
           }
 
           .culture-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            max-width: 1400px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
             margin: 0 auto;
             perspective: 1000px;
           }
 
           .culture-card {
             position: relative;
-            height: 280px;
+            height: 200px;
             cursor: pointer;
-            transform-style: preserve-3d;
           }
 
           .card-inner {
             width: 100%;
             height: 100%;
             position: relative;
-            background: linear-gradient(135deg, 
-              rgba(0, 245, 255, 0.1), 
-              rgba(191, 0, 255, 0.1));
-            border-radius: 20px;
-            border: 2px solid rgba(0, 245, 255, 0.3);
-            backdrop-filter: blur(20px);
-            padding: 25px;
+            background: rgba(15, 15, 30, 0.9);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            padding: 20px;
             overflow: hidden;
-            transition: all 0.4s ease;
+            transition: all 0.3s ease;
+          }
+
+          .culture-card:hover .card-inner {
+            border-color: rgba(0, 245, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
           }
 
           .card-glow {
             position: absolute;
-            inset: -2px;
-            background: linear-gradient(45deg, #00f5ff, #bf00ff, #ff0080, #00f5ff);
-            border-radius: 20px;
+            inset: -1px;
+            background: rgba(0, 245, 255, 0.2);
+            border-radius: 15px;
             opacity: 0;
-            transition: opacity 0.4s ease;
+            transition: opacity 0.3s ease;
             z-index: -1;
           }
 
           .culture-card:hover .card-glow {
-            opacity: 0.3;
-            animation: rotate-glow 3s linear infinite;
-          }
-
-          @keyframes rotate-glow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            opacity: 1;
           }
 
           .card-header {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 12px;
           }
 
           .card-icon {
-            font-size: 40px;
-            filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.5));
+            font-size: 32px;
+            filter: none;
           }
 
           .card-title {
             font-family: 'Orbitron', monospace;
-            font-size: 24px;
+            font-size: 20px;
             color: #00f5ff;
-            text-shadow: 0 0 10px #00f5ff;
             margin: 0;
+            font-weight: 600;
           }
 
           .card-content {
@@ -519,33 +776,31 @@ export default function Cultures() {
 
           .card-subtitle {
             color: #bf00ff;
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            text-shadow: 0 0 8px #bf00ff;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
           }
 
           .card-description {
-            color: #ccc;
-            font-size: 16px;
-            line-height: 1.5;
-            margin-bottom: 20px;
+            color: #e0e0e0;
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 12px;
           }
 
           .card-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
           }
 
           .meta-badge {
-            background: rgba(255, 0, 128, 0.2);
-            color: #ff0080;
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 12px;
-            border: 1px solid rgba(255, 0, 128, 0.3);
-            text-shadow: 0 0 5px #ff0080;
+            background: rgba(0, 245, 255, 0.1);
+            color: #00f5ff;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            border: 1px solid rgba(0, 245, 255, 0.3);
           }
 
           .card-parallax {

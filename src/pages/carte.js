@@ -73,6 +73,7 @@ export default function Carte() {
   const audioRef = useRef(null)
 
   const handleCountryClick = (country) => {
+    console.log('Country clicked:', country.name) // Debug
     setSelectedCountry(country)
   }
 
@@ -194,9 +195,14 @@ export default function Carte() {
                     top: `${country.position.y}%`,
                     '--country-color': country.color
                   }}
-                  onClick={() => handleCountryClick(country)}
-                  whileHover={{ scale: 1.5 }}
-                  whileTap={{ scale: 0.9 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    console.log('Country clicked:', country.name);
+                    handleCountryClick(country);
+                  }}
+                  onMouseEnter={() => console.log('Hovering:', country.name)}
+                  whileHover={{ scale: 1.3 }}
+                  whileTap={{ scale: 0.8 }}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 0.5 + country.id * 0.2 }}
@@ -325,12 +331,15 @@ export default function Carte() {
             box-shadow: 
               0 0 30px rgba(0, 245, 255, 0.3),
               inset 0 0 30px rgba(0, 245, 255, 0.1);
+            z-index: 1;
           }
 
           .map-outline {
             position: absolute;
             inset: 0;
             padding: 20px;
+            pointer-events: none;
+            z-index: 2;
           }
 
           .continent-line {
@@ -344,11 +353,19 @@ export default function Carte() {
 
           .country-point {
             position: absolute;
-            width: 20px;
-            height: 20px;
+            width: 50px;
+            height: 50px;
             cursor: pointer;
             transform: translate(-50%, -50%);
-            z-index: 10;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+          }
+
+          .country-point:hover {
+            background: rgba(255, 255, 255, 0.1);
           }
 
           .point-inner {
@@ -356,12 +373,9 @@ export default function Carte() {
             height: 12px;
             border-radius: 50%;
             background: var(--country-color);
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
             box-shadow: 0 0 15px var(--country-color);
             z-index: 3;
+            position: relative;
           }
 
           .point-ring {
@@ -390,6 +404,11 @@ export default function Carte() {
             z-index: 1;
           }
 
+          @keyframes rotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+          }
+
           @keyframes pulse-ring {
             0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
             100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
@@ -399,6 +418,7 @@ export default function Carte() {
             position: absolute;
             inset: 0;
             pointer-events: none;
+            z-index: 5;
           }
 
           .connection-line {

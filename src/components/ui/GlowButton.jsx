@@ -1,4 +1,6 @@
 // components/UI/GlowButton.jsx
+import { motion } from 'framer-motion'
+
 const GlowButton = ({ 
   children, 
   onClick, 
@@ -39,3 +41,5 @@ const GlowButton = ({
     </motion.button>
   )
 }
+
+export default GlowButton

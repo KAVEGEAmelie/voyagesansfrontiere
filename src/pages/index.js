@@ -48,7 +48,7 @@ export default function Home() {
             </div>
             <div className="flex space-x-6">
               <Link href="/carte" className="nav-link">Carte</Link>
-              <Link href="/cultures" className="nav-link">Cultures</Link>
+              <Link href="/culture" className="nav-link">Cultures</Link>
               <Link href="/playlist" className="nav-link">Playlist</Link>
               <Link href="/solidarite" className="nav-link">Solidarité</Link>
               <Link href="/futur" className="nav-link">Futur</Link>

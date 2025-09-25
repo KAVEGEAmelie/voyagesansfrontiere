@@ -310,26 +310,4 @@ module.exports = {
   ],
   // Mode sombre par défaut
   darkMode: 'class',
-  // Purge CSS pour la production
-  purge: {
-    enabled: process.env.NODE_ENV === 'production',
-    content: [
-      './pages/**/*.{js,ts,jsx,tsx}',
-      './components/**/*.{js,ts,jsx,tsx}',
-      './src/**/*.{js,ts,jsx,tsx}',
-    ],
-    options: {
-      safelist: [
-        'animate-glow',
-        'animate-float',
-        'animate-pulse',
-        'text-neon-blue',
-        'text-neon-purple',
-        'text-neon-pink',
-        'neon-glow',
-        /^animate-/,
-        /^text-neon-/,
-      ],
-    },
-  },
 }

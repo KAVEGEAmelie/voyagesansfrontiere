@@ -316,12 +316,26 @@ export default function Solidarite() {
                   Messages de <span className="text-neon-pink">Solidarité</span>
                 </h2>
                 <motion.button
-                  className="add-message-btn"
+                  className="
+                    px-6 py-3 
+                    bg-gradient-to-r from-neon-blue to-neon-purple 
+                    border-2 border-neon-blue 
+                    rounded-lg 
+                    font-cyber text-white 
+                    shadow-lg shadow-neon-blue/20
+                    hover:shadow-xl hover:shadow-neon-blue/40
+                    transition-all duration-300
+                    backdrop-blur-sm
+                    relative overflow-hidden
+                    group
+                    neon-glow
+                  "
                   onClick={() => setShowForm(!showForm)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  + Ajouter votre message
+                  <span className="relative z-10">+ Ajouter votre message</span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-neon-purple to-neon-pink opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </motion.button>
               </div>
 

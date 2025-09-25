@@ -21,3 +21,5 @@ const LoadingSpinner = ({ size = 'md', color = 'neon-blue' }) => {
     </div>
   )
 }
+
+export default LoadingSpinner

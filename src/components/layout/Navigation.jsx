@@ -1,4 +1,4 @@
-/ components/Layout/Navigation.jsx
+// components/Layout/Navigation.jsx
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
@@ -11,7 +11,7 @@ const Navigation = ({ isFixed = true }) => {
   const navItems = [
     { href: '/', label: 'Accueil', icon: '🏠' },
     { href: '/carte', label: 'Carte', icon: '🗺️' },
-    { href: '/cultures', label: 'Cultures', icon: '🎨' },
+    { href: '/culture', label: 'Cultures', icon: '🎨' },
     { href: '/playlist', label: 'Playlist', icon: '🎵' },
     { href: '/solidarite', label: 'Solidarité', icon: '🤝' },
     { href: '/futur', label: 'Futur', icon: '🚀' }
@@ -109,3 +109,5 @@ const Navigation = ({ isFixed = true }) => {
     </motion.nav>
   )
 }
+
+export default Navigation

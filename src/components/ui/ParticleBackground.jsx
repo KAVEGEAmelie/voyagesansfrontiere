@@ -90,3 +90,5 @@ const ParticleBackground = ({ particleCount = 50, colors = ['#00f5ff', '#bf00ff'
     />
   )
 }
+
+export default ParticleBackground

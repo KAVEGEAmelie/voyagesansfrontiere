@@ -21,11 +21,4 @@ const PageTransition = ({ children }) => {
   )
 }
 
-export { 
-  Navigation, 
-  Footer, 
-  LoadingSpinner, 
-  ParticleBackground, 
-  GlowButton, 
-  PageTransition 
-}
+export default PageTransition
